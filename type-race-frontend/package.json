@@ -1,0 +1,37 @@
+{
+  "name": "type-race-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "proto:generate": "bash scripts/generate-proto.sh",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "google-protobuf": "4.0.3",
+    "grpc-web": "2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@protocolbuffers/protoc-gen-js": "4.0.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/google-protobuf": "3.15.12",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.90.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  },
+  "dependenciesMeta": {
+    "@protocolbuffers/protoc-gen-js": {
+      "built": true
+    }
+  }
+}

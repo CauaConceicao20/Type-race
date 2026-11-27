@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package typerace;
+
+option java_multiple_files = true;
+option java_package = "com.typerace.grpc";
+option java_outer_classname = "GameProto";
+
+service GameService {
+    rpc SendMessage (MessageRequest) returns (MessageResponse);
+    rpc JoinGame (JoinGameRequest) returns (JoinGameResponse);
+    rpc SendProgress (SendProgressRequest) returns (SendProgressResponse);
+    rpc WatchGame (WatchGameRequest) returns (stream GameUpdate);
+}
+
+message MessageRequest {
+    string player_name = 1;
+    string message = 2;
+}
+
+message MessageResponse {
+    string response = 1;
+}
+
+message JoinGameRequest {
+    string player_id = 1;
+    string player_name = 2;
+}
+
+message JoinGameResponse {
+    string player_id = 1;
+    string player_name = 2;
+    bool waiting_for_opponent = 3;
+    bool game_started = 4;
+    string text_to_type = 5;
+    string game_id = 6;
+}
+
+message SendProgressRequest {
+    string player_id = 1;
+    string typed_character = 2;
+    string game_id = 3;
+}
+
+message SendProgressResponse {
+    string player_id = 1;
+    int32 progress = 2;
+    bool correct = 3;
+    string expected_character = 4;
+}
+
+message WatchGameRequest {
+    string player_id = 1;
+    string game_id = 2;
+}
+
+message GameUpdate {
+    bool game_started = 1;
+    int32 player1_progress = 2;
+    int32 player2_progress = 3;
+    bool finished = 4;
+    string winner_id = 5;
+
+    string game_id = 6;
+
+    string player1_id = 7;
+    string player1_name = 8;
+
+    string player2_id = 9;
+    string player2_name = 10;
+}
